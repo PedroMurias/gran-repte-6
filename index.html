@@ -411,7 +411,7 @@
                 <span id="pill-phase-1" class="px-3 py-1 rounded-full text-xs font-display font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition-all">
                     1. Ràfega Ràpida
                 </span>
-                <span class="text-slate-600 text-xs">➔</span>
+                <span id="pill-phase-arrow" class="text-slate-600 text-xs">➔</span>
                 <span id="pill-phase-2" class="px-3 py-1 rounded-full text-xs font-display font-bold text-slate-500 transition-all">
                     2. El Gran Rosco
                 </span>
@@ -427,7 +427,7 @@
 
                 <!-- Botón reiniciar -->
                 <button id="btn-quit" onclick="openQuitModal()" class="hidden px-3 py-2 rounded-xl bg-white/5 hover:bg-rose-500/20 border border-white/10 hover:border-rose-500/40 text-xs font-semibold text-slate-300 hover:text-rose-200 transition">
-                    Reiniciar
+                    Sortir
                 </button>
 
                 <!-- Avisos (amb compte) -->
@@ -512,7 +512,8 @@
                 <div class="p-2.5 rounded-2xl bg-slate-900/60 border border-white/10 text-center"><div class="text-2xl">🎯</div><p class="text-[11px] font-display font-bold text-white mt-1">Entrenament</p></div>
                 <div class="p-2.5 rounded-2xl bg-slate-900/60 border border-white/10 text-center"><div class="text-2xl">👥</div><p class="text-[11px] font-display font-bold text-white mt-1">Equips</p></div>
             </div>
-            <p class="text-center text-[11px] text-slate-500 pb-4">🏆 Amb el compte: punts per encerts, classificació de la classe, progrés per matèria i insígnies.</p>
+            <p class="text-center text-[11px] text-slate-500">🏆 Amb el compte: punts per encerts, classificació de la classe, progrés per matèria i insígnies.</p>
+            <p class="text-center pb-4"><a href="https://pedromurias.github.io/Ludoteca-de-Pedro/" target="_top" class="text-xs font-bold text-slate-400 hover:text-white underline underline-offset-4">🏠 Tornar a la Ludoteca</a></p>
         </section>
 
         <section id="screen-welcome" class="hidden max-w-5xl w-full mx-auto space-y-5">
@@ -598,6 +599,7 @@
             <button onclick="startChallenge()" class="w-full py-5 px-6 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 border-indigo-900 text-white font-display font-black text-xl tracking-wide shadow-lg shadow-cyan-500/25 btn-arcade flex items-center justify-center gap-2.5">
                 <span>COMENÇAR</span><span class="text-2xl">🎬</span>
             </button>
+            <p class="text-center"><a href="https://pedromurias.github.io/Ludoteca-de-Pedro/" target="_top" class="text-xs font-bold text-slate-400 hover:text-white underline underline-offset-4">🏠 Tornar a la Ludoteca</a></p>
         </section>
 
         <!-- =================================================================
@@ -610,7 +612,7 @@
                 <!-- Progreso de preguntas -->
                 <div class="flex-1 min-w-[180px]">
                     <div class="flex items-center justify-between text-xs font-display font-bold mb-1.5">
-                        <span class="text-slate-400 uppercase tracking-wider">Progrés Ràfega</span>
+                        <span id="p1-progress-label" class="text-slate-400 uppercase tracking-wider">Progrés Ràfega</span>
                         <span id="p1-progress-text" class="text-cyan-300">Pregunta 1 / 10</span>
                     </div>
                     <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden p-0.5">
@@ -713,6 +715,7 @@
                     <p class="text-slate-400 text-sm mt-2">
                         Aquest és el temps total que tindràs al cronòmetre per completar les 26 lletres del Gran Rosco Final.
                     </p>
+                    <p id="trans-formula" class="text-xs font-bold text-cyan-300 mt-1"></p>
                 </div>
 
                 <!-- Mini tarjetas resumen de Fase 1 -->
@@ -733,8 +736,8 @@
 
                 <div class="bg-indigo-950/60 border border-indigo-400/25 rounded-2xl p-4 text-left text-xs sm:text-sm text-indigo-200 space-y-1">
                     <p class="font-display font-bold text-white">💡 Recordatori per al Rosco:</p>
-                    <p>• No pateixis pels accents (pots escriure <em>pirineus</em> o <em>aranya</em> sense problemes).</p>
-                    <p>• Si dubtes en una lletra, prem <strong class="text-amber-300">PASAPALABRA</strong> (o la barra espaiadora) per deixar-la per a la segona volta!</p>
+                    <p>• No pateixis pels accents, les majúscules ni els articles: pots escriure <em>pirineus</em>, <em>Ebre</em> o <em>l'Ebre</em> sense problemes.</p>
+                    <p>• Si dubtes en una lletra, prem <strong class="text-amber-300">PASSA-PARAULA</strong> (o la barra espaiadora) per deixar-la per a la segona volta!</p>
                 </div>
 
                 <button onclick="startPhase2Rosco()" class="w-full py-4 px-8 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 border-emerald-800 text-slate-950 font-display font-black text-xl tracking-wide shadow-lg shadow-emerald-500/25 btn-arcade">
@@ -839,7 +842,7 @@
                                     <span class="text-xs opacity-75 hidden sm:inline">(↵)</span>
                                 </button>
                                 <button type="button" onclick="passRoscoLetter()" class="py-3.5 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 border-amber-700 text-slate-950 font-display font-black text-sm sm:text-base tracking-wide btn-arcade flex items-center justify-center gap-1.5">
-                                    <span>PASAPALABRA</span>
+                                    <span>PASSA-PARAULA</span>
                                 </button>
                             </div>
                         </form>
@@ -910,11 +913,12 @@
                 <div id="res-badges" class="hidden text-left bg-slate-950/70 border border-white/10 rounded-2xl p-4 sm:p-5"></div>
 
                 <div class="flex flex-wrap justify-center gap-3 pt-2">
-                    <button id="res-retry" onclick="startRetryRound()" class="hidden px-6 py-3.5 rounded-2xl bg-amber-400 border-amber-700 text-slate-950 font-display font-black text-sm btn-arcade">🔁 Torna a intentar les fallades</button>
+                    <button id="res-retry" onclick="startRetryRound()" class="hidden px-6 py-3.5 rounded-2xl bg-amber-400 border-amber-700 text-slate-950 font-display font-black text-sm btn-arcade">🔁 Repetir només les fallades</button>
                     <button onclick="copySummary()" class="px-6 py-3.5 rounded-2xl bg-white/10 border-white/20 text-white font-display font-black text-sm btn-arcade">📋 Copiar resum per al mestre</button>
                     <button onclick="resetFullApp()" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 border-indigo-900 text-white font-display font-black text-sm tracking-wide shadow-lg shadow-cyan-500/20 btn-arcade">
                         🔄 TORNAR A JUGAR
                     </button>
+                    <a href="https://pedromurias.github.io/Ludoteca-de-Pedro/" target="_top" class="px-6 py-3.5 rounded-2xl bg-white/10 border-white/20 text-white font-display font-black text-sm btn-arcade">🏠 Ludoteca</a>
                 </div>
                 <p id="res-pts" class="hidden text-sm text-amber-200 font-bold"></p>
                 <p id="res-copied" class="hidden text-xs text-emerald-300 font-bold"></p>
@@ -959,9 +963,10 @@
             <div id="mr-badges" class="hidden text-left bg-slate-950/70 border border-white/10 rounded-2xl p-4 sm:p-5"></div>
             <div id="mr-review" class="text-left bg-slate-950/70 border border-white/10 rounded-2xl p-4 sm:p-5"></div>
             <div class="flex flex-wrap justify-center gap-3 pt-2">
-                <button id="mr-retry" onclick="startRetryRound()" class="hidden px-6 py-3.5 rounded-2xl bg-amber-400 border-amber-700 text-slate-950 font-display font-black text-sm btn-arcade">🔁 Torna a intentar les fallades</button>
+                <button id="mr-retry" onclick="startRetryRound()" class="hidden px-6 py-3.5 rounded-2xl bg-amber-400 border-amber-700 text-slate-950 font-display font-black text-sm btn-arcade">🔁 Repetir només les fallades</button>
                 <button onclick="copySummary()" class="px-6 py-3.5 rounded-2xl bg-white/10 border-white/20 text-white font-display font-black text-sm btn-arcade">📋 Copiar resum per al mestre</button>
                 <button onclick="resetFullApp()" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 border-indigo-900 text-white font-display font-black text-sm btn-arcade">🔄 Tornar a jugar</button>
+                <a href="https://pedromurias.github.io/Ludoteca-de-Pedro/" target="_top" class="px-6 py-3.5 rounded-2xl bg-white/10 border-white/20 text-white font-display font-black text-sm btn-arcade">🏠 Ludoteca</a>
             </div>
             <p id="mr-pts" class="hidden text-sm text-amber-200 font-bold"></p>
             <p id="mr-copied" class="hidden text-xs text-emerald-300 font-bold"></p>
@@ -999,30 +1004,31 @@
     <!-- Modal de confirmación para reiniciar -->
     <div id="modal-quit" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="glass-panel rounded-3xl max-w-sm w-full p-6 text-center space-y-4">
-            <h3 class="font-display font-black text-xl text-white">Vols reiniciar la partida?</h3>
-            <p class="text-sm text-slate-400">Tornaràs a la pantalla inicial i es reiniciarà el marcador.</p>
+            <h3 class="font-display font-black text-xl text-white">Vols sortir de la partida?</h3>
+            <p class="text-sm text-slate-400">Si surts ara, perdràs el progrés d'aquesta partida.</p>
             <div class="grid grid-cols-2 gap-3 pt-2">
-                <button onclick="closeQuitModal()" class="py-2.5 rounded-xl bg-white/10 hover:bg-white/15 font-bold text-sm text-slate-200 transition">Continuar</button>
-                <button onclick="resetFullApp()" class="py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 font-bold text-sm text-white transition">Reiniciar</button>
+                <button onclick="closeQuitModal()" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 font-bold text-sm text-white transition">Continuar jugant</button>
+                <button onclick="resetFullApp()" class="py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 font-bold text-sm text-white transition">Sortir i reiniciar</button>
             </div>
+            <a href="https://pedromurias.github.io/Ludoteca-de-Pedro/" target="_top" onclick="leavingOK = true" class="block py-2.5 rounded-xl bg-white/10 hover:bg-white/15 font-bold text-sm text-slate-200 transition">🏠 Sortir a la Ludoteca</a>
         </div>
     </div>
 
-    <script src="q.js?v=31"></script>
-    <script src="content.js?v=31"></script>
-    <script src="flags.js?v=31"></script>
-    <script src="photos.js?v=31"></script>
-    <script src="gen.js?v=31"></script>
-    <script src="gen2.js?v=31"></script>
-    <script src="blocks.js?v=31"></script>
-    <script src="fx.js?v=31"></script>
-    <script src="kinds.js?v=31"></script>
-    <script src="rosco.js?v=31"></script>
-    <script src="en6.js?v=31"></script>
-    <script src="en6_en.js?v=31"></script>
-    <script src="q_llengues6.js?v=31"></script>
-    <script src="q_mates6.js?v=31"></script>
-    <script src="gr.js?v=31"></script>
+    <script src="q.js?v=32"></script>
+    <script src="content.js?v=32"></script>
+    <script src="flags.js?v=32"></script>
+    <script src="photos.js?v=32"></script>
+    <script src="gen.js?v=32"></script>
+    <script src="gen2.js?v=32"></script>
+    <script src="blocks.js?v=32"></script>
+    <script src="fx.js?v=32"></script>
+    <script src="kinds.js?v=32"></script>
+    <script src="rosco.js?v=32"></script>
+    <script src="en6.js?v=32"></script>
+    <script src="en6_en.js?v=32"></script>
+    <script src="q_llengues6.js?v=32"></script>
+    <script src="q_mates6.js?v=32"></script>
+    <script src="gr.js?v=32"></script>
     <script>
         /* =========================================================================
            1. BANCO DE DATOS EDUCATIVO - 6È DE PRIMÀRIA (CATALUNYA)
@@ -1143,20 +1149,23 @@
             return `${c.emo ? `<div class="text-center text-5xl sm:text-6xl leading-tight mb-2 break-words">${escHTML(c.emo)}</div>` : ''}${c.pre ? `<div class="p-3 sm:p-4 rounded-2xl mj-w border-2 border-blue-200 text-sm sm:text-base leading-relaxed whitespace-pre-line mb-2" style="color:#0E1B5B">${escHTML(c.pre)}</div>` : ''}${c.tb ? `<div class="overflow-x-auto mb-2"><table class="mx-auto text-sm border-collapse mj-w rounded-xl overflow-hidden" style="color:#0E1B5B"><thead><tr>${c.tb.h.map(h => `<th class="px-3 py-1.5 border border-blue-200 font-black" style="background:#EEF3FF">${escHTML(h)}</th>`).join('')}</tr></thead><tbody>${c.tb.r.map(r => `<tr>${r.map(v => `<td class="px-3 py-1.5 border border-blue-200 text-center">${escHTML(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}`;
         }
         function renderQExtra(el, c) { if (!el) return; const h = qExtraHTML(c); el.innerHTML = h; el.classList.toggle('hidden', !h); }
-        function toCard(src, q) {
+        function toCard(src, q, topicKey) {
             let cat = src.name, icon = src.icon;
-            let opts, info, img = null, stem, credit = null, x = null;
+            let opts, info, img = null, stem, credit = null, x = null, alt = null;
             const lvl = Array.isArray(q) ? q[1] : (q.l || 2);
+            /* unit: unitat o tema de la pregunta, per al desglossament final d'Entrenament */
+            const tp = src.topics.find(t => t[0] === topicKey || (!Array.isArray(q) ? false : t[0] === q[0] || t[0] === 'u' + q[0]));
+            let unit = tp ? (src.id === 'medi' || src.bank ? tp[1] : `${src.short} · ${tp[1]}`) : (src.short || src.name);
             if (Array.isArray(q)) {
                 if (src.id === 'medi' && UNIT[q[0]]) { cat = UNIT[q[0]][2]; icon = UNIT[q[0]][1]; }
                 if (src.bank) { cat = `${src.short} · ${src.unitName(q[0])}`; icon = src.icon; }
                 stem = q[2]; opts = q[3]; info = q[4] || '';
                 if (q[5] && typeof q[5] === 'object') x = q[5];
                 else if (q[5] && window.RQIMG && window.RQIMG[q[5]]) { img = window.RQIMG[q[5]]; credit = window.RQCRED && window.RQCRED[q[5]]; }
-            } else { stem = q.q; opts = q.o; info = q.e || ''; img = q.img || null; x = q.x || null; }
+            } else { stem = q.q; opts = q.o; info = q.e || ''; img = q.img || null; x = q.x || null; alt = q.alt || q.alternatives || null; if (q.unit) unit = q.unit; }
             const order = shuffle(opts.map((t, i) => ({ t, ok: i === 0 })));
             const lang = (!Array.isArray(q) && q.lang) || src.lang || (['en','irr','world','gram'].includes(src.id) ? 'en' : src.id === 'es' ? 'es' : (src.id === 'conj' && /conjuga|tiempo|forma corresponde/.test(stem) ? 'es' : 'ca'));
-            return { cat, icon, color: src.color, q: stem, options: order.map(o => o.t), answer: order.findIndex(o => o.ok), info, img, lang, credit, lvl, emo: x && x.e || null, pre: x && x.tx || null, tb: x && x.tb || null };
+            return { cat, unit, icon, color: src.color, q: stem, options: order.map(o => o.t), answer: order.findIndex(o => o.ok), info, img, lang, credit, lvl, alt, emo: x && x.e || null, pre: x && x.tx || null, tb: x && x.tb || null };
         }
         /* Ordena les preguntes fixes segons el nivell: les del nivell preferit surten primer (pes), sense treure'n cap si no n'hi ha prou */
         function orderByLevel(fixed, L) {
@@ -1173,18 +1182,19 @@
             while (out.length < n && guard++ < 400) {
                 const s = srcs[Math.floor(Math.random() * srcs.length)];
                 const useGen = s.gens.length && (!s.fixed.length || Math.random() < 0.5);
-                let q;
+                let q, topicKey = null;
                 if (useGen) {
                     // fins a 6 intents per aconseguir una pregunta del nivell preferit; si no, una d'acceptable
-                    let best = null, anyG = null;
-                    for (let i = 0; i < 6 && !best; i++) { const gk = pickA(s.gens); const g = GEN[gk](L.hard, s.t); if (!g) continue; if (!g.lang) g.lang = /^(en-|fw|enbe|encp)/.test(gk) ? 'en' : /^(es-|esorto|esirr)/.test(gk) ? 'es' : null; if (L.pref(g.l || 2)) best = g; else if (!q && L.lvl(g.l || 2)) q = g; else if (!anyG) anyG = g; }
-                    if (!best && !q) q = anyG;
+                    let best = null, bestK = null, anyG = null, anyK = null, qK = null;
+                    for (let i = 0; i < 6 && !best; i++) { const gk = pickA(s.gens); const g = GEN[gk](L.hard, s.t); if (!g) continue; if (!g.lang) g.lang = /^(en-|fw|enbe|encp)/.test(gk) ? 'en' : /^(es-|esorto|esirr)/.test(gk) ? 'es' : null; if (L.pref(g.l || 2)) { best = g; bestK = gk; } else if (!q && L.lvl(g.l || 2)) { q = g; qK = gk; } else if (!anyG) { anyG = g; anyK = gk; } }
+                    if (!best && !q) { q = anyG; qK = anyK; }
+                    topicKey = best ? bestK : qK;
                     q = best || q; if (!q) continue;
                 }
                 else { q = s.fixed.pop(); if (!q) continue; }
                 const key = Array.isArray(q) ? q[2] : q.q + q.o[0];
                 if (seen.has(key)) continue;
-                seen.add(key); out.push(toCard(s.src, q));
+                seen.add(key); out.push(toCard(s.src, q, topicKey));
             }
             return shuffle(out);
         }
@@ -1211,7 +1221,7 @@
            1b. MODES DE JOC, NIVELL, EQUIPS, VEU I INSÍGNIES
            ========================================================================= */
         const MODES = [
-            { id:'concurs', icon:'🎬', name:'Concurs', short:'Ràfega + Rosco', card:'10 preguntes ràpides i després el Rosco de la A a la Z.', how:['Respon 10 preguntes de la <b>Ràfega</b>.','Cada encert et dona <b>segons extra</b>.','Amb aquests segons jugues el <b>Gran Rosco</b> de la A a la Z.'], desc:'Ràfega de 10 preguntes i després el Gran Rosco de la A a la Z. Cada encert suma segons per al Rosco.' },
+            { id:'concurs', icon:'🎬', name:'Concurs', short:'Ràfega + Rosco', card:'10 preguntes ràpides i després el Rosco de la A a la Z.', how:['Respon 10 preguntes de la <b>Ràfega</b>.','El Rosco té un <b>temps mínim garantit</b> i cada encert hi afegeix <b>segons extra</b>.','Després jugues el <b>Gran Rosco</b> de la A a la Z.'], desc:'Ràfega de 10 preguntes i després el Gran Rosco de la A a la Z, amb temps mínim garantit i segons extra per cada encert.' },
             { id:'cofres', icon:'💰', name:'Cofres', short:'Or i sort', card:'Cada encert obre un cofre del tresor: or, doble... o res!', how:['Respon <b>12 preguntes</b>.','Cada encert obre un <b>cofre</b>: or, doble o res.','Guanya or i <b>supera el teu rècord</b>.'], desc:'12 preguntes. Cada encert obre un cofre del tresor: or, doble... o res! Guanya or i supera el teu rècord.' },
             { id:'entrena', icon:'🎯', name:'Entrenament', short:'Sense temps', card:'Practica sense pressa, amb l\'explicació de cada resposta.', how:['Tria <b>quantes preguntes</b>, de què i de quin nivell.','<b>Sense temps</b> ni punts: vas al teu ritme.','Veus l\'<b>explicació</b> de cada resposta i repasses les fallades.'], desc:'Per practicar sense pressa: tu tries quantes preguntes, de què i de quin nivell. Sense temps ni punts, amb explicació a cada resposta i repàs de les fallades.' },
             { id:'equips', icon:'👥', name:'Equips', short:'Pissarra digital', card:'De 2 a 4 equips a la pissarra digital, per torns.', how:['Fes de <b>2 a 4 equips</b> a la classe.','Cada equip respon <b>al seu torn</b>.','<b>100 punts</b> per encert i bonus si en encadenes.'], desc:'Per a la pissarra digital: de 2 a 4 equips responen per torns. 100 punts per encert i bonus per ratxa.' },
@@ -1222,10 +1232,13 @@
         let noTime = (() => { try { return localStorage.getItem('egr6_notime') === '1'; } catch (e) { return false; } })();
         function setNoTime(on) { noTime = !!on; try { localStorage.setItem('egr6_notime', noTime ? '1' : '0'); } catch (e) { /* */ } playSFX('click'); renderModeSelector(); }
         const LEVELS = [
-            /* w: pes de cada nivell de pregunta (1 bàsica · 2 mitjana · 3 ampliació) · pref: nivell que es prefereix dels generadors · hard: activa les variants difícils dels generadors */
-            { id:'facil', name:'Fàcil', p1Time:20, roscoBase:75, lvl:q => q <= 2, w:{1:4, 2:1, 3:0}, pref:l => l <= 1, hard:false, roscoC:0, desc:'Preguntes bàsiques del llibre' },
-            { id:'normal', name:'Normal', p1Time:15, roscoBase:60, lvl:() => true, w:{1:1, 2:2, 3:1}, pref:() => true, hard:false, roscoC:0.35, desc:'Barreja de tots els nivells' },
-            { id:'dificil', name:'Difícil', p1Time:10, roscoBase:45, lvl:q => q >= 2, w:{1:0, 2:1, 3:4}, pref:l => l >= 3, hard:true, roscoC:0.7, desc:"Preguntes d'ampliació, càlculs més llargs i més trampes" }
+            /* w: pes de cada nivell de pregunta (1 bàsica · 2 mitjana · 3 ampliació) · pref: nivell que es prefereix dels generadors · hard: activa les variants difícils dels generadors
+               Temps del Rosco (26 lletres escrites): roscoBase és el mínim garantit encara que es falli tota la Ràfega
+               (Fàcil 8 s/lletra = 208 s · Normal 7 s/lletra = 182 s · Difícil 6 s/lletra = 156 s), i cada encert de la
+               Ràfega hi afegeix +5 s (+10 s si és el 3r, 6è o 9è encert seguit). Màxims: 273 / 247 / 221 s. */
+            { id:'facil', name:'Fàcil', p1Time:20, roscoBase:208, lvl:q => q <= 2, w:{1:4, 2:1, 3:0}, pref:l => l <= 1, hard:false, roscoC:0, desc:'Preguntes bàsiques del llibre' },
+            { id:'normal', name:'Normal', p1Time:15, roscoBase:182, lvl:() => true, w:{1:1, 2:2, 3:1}, pref:() => true, hard:false, roscoC:0.35, desc:'Barreja de tots els nivells' },
+            { id:'dificil', name:'Difícil', p1Time:10, roscoBase:156, lvl:q => q >= 2, w:{1:0, 2:1, 3:4}, pref:l => l >= 3, hard:true, roscoC:0.7, desc:"Preguntes d'ampliació, càlculs més llargs i més trampes" }
         ];
         const TEAM_COLORS = [['Blau','bg-sky-500','#38bdf8'],['Verd','bg-emerald-500','#34d399'],['Taronja','bg-orange-500','#fb923c'],['Lila','bg-purple-500','#c084fc']];
         let selModeId = 'concurs', selLevelId = 'normal', teamCount = 2, trainCount = 20;
@@ -1249,7 +1262,7 @@
                 <input data-team-name="${i}" value="${escHTML(n)}" maxlength="16" class="w-full min-w-0 px-2.5 py-2 rounded-lg bg-slate-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-bold focus:outline-none"></div>`).join('');
             document.getElementById('level-selector').innerHTML = LEVELS.map(l => `
                 <button type="button" data-level="${l.id}" class="p-4 rounded-2xl border-2 flex flex-col items-center gap-1 transition btn-arcade ${selLevelId === l.id ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-lg shadow-cyan-500/15' : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:border-slate-600'}">
-                    <span class="text-3xl sm:text-4xl">${l.id === 'facil' ? '🌱' : l.id === 'normal' ? '⚡' : '🔥'}</span><span class="font-display font-black text-base sm:text-lg">${l.name}</span><span class="text-[11px] font-bold ${selLevelId === l.id ? 'text-slate-200' : 'text-slate-400'} text-center leading-tight">${l.desc}</span><span class="text-[11px] ${selLevelId === l.id ? 'text-slate-300' : 'text-slate-500'}">${noTime ? 'Sense límit de temps' : `${l.p1Time} s per pregunta · Rosco ${l.roscoBase} s`}</span></button>`).join('');
+                    <span class="text-3xl sm:text-4xl">${l.id === 'facil' ? '🌱' : l.id === 'normal' ? '⚡' : '🔥'}</span><span class="font-display font-black text-base sm:text-lg">${l.name}</span><span class="text-[11px] font-bold ${selLevelId === l.id ? 'text-slate-200' : 'text-slate-400'} text-center leading-tight">${l.desc}</span><span class="text-[11px] ${selLevelId === l.id ? 'text-slate-300' : 'text-slate-500'}">${noTime ? 'Sense límit de temps' : `${l.p1Time} s per pregunta · Rosco des de ${l.roscoBase} s`}</span></button>`).join('');
             { const nt = document.getElementById('opt-notime'); if (nt) nt.checked = noTime; }
             document.getElementById('who-title').textContent = selModeId === 'equips' ? '1 · Classe o mestre/a' : '1 · Concursant';
             document.getElementById('input-player-name').placeholder = selModeId === 'equips' ? 'Nom de la classe...' : 'El teu nom...';
@@ -1362,7 +1375,8 @@
                 <div class="max-h-52 overflow-y-auto space-y-2 pr-1">${wrong.map(c => `<div class="p-3 rounded-xl border bg-rose-500/10 border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div><p class="text-[10px] font-bold text-slate-400 uppercase">${c.icon} ${escHTML(c.cat)}</p><p class="text-xs text-slate-200 leading-snug">${escHTML(c.q)}</p>${c.chosen != null && c.chosen >= 0 ? `<p class="text-[11px] text-rose-300 font-bold mt-0.5">Has respost: ${escHTML(c.options[c.chosen])}</p>` : c.chosen === -1 ? '<p class="text-[11px] text-rose-300 font-bold mt-0.5">Sense resposta (temps esgotat)</p>' : ''}<p class="text-[11px] text-slate-400 mt-0.5">${escHTML(c.info)}</p></div>
                     <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 font-display font-extrabold text-xs shrink-0 self-start sm:self-center">${escHTML(c.options[c.answer])}</span></div>`).join('')}</div>`;
-            btn.classList.toggle('hidden', game.mode === 'retry');
+            btn.textContent = `🔁 Repetir només les fallades (${wrong.length})`;
+            btn.classList.remove('hidden');
         }
         function startRetryRound() {
             const cards = game.wrongCards.map(c => { const base = c.opts0 || c.options; const order = shuffle(base.map((t, i) => ({ t, ok: i === c.answer }))); return { ...c, kind: c.kind === 'tf' ? 'mc' : c.kind, opts0: null, answered: false, chosen: undefined, options: order.map(o => o.t), answer: order.findIndex(o => o.ok) }; });
@@ -1444,25 +1458,27 @@
                 lines = order.map((t, i) => `${i + 1}. ${t.name}: ${t.score} punts (${t.correct}/${t.asked} encerts)`);
             } else if (game.mode === 'entrena') {
                 const pct = Math.round(100 * game.p1Correct / total);
-                const bySubj = {};
-                game.p1Questions.forEach(c => { const k = c.icon + ' ' + c.cat; bySubj[k] = bySubj[k] || { ok: 0, n: 0 }; bySubj[k].n++; if (!game.wrongCards.includes(c)) bySubj[k].ok++; });
+                /* Desglossament per unitat/tema (c.unit; les targetes sense unitat cauen a la categoria), pitjor primer */
+                const byUnit = {};
+                game.p1Questions.forEach(c => { const k = c.icon + ' ' + (c.unit || c.cat); byUnit[k] = byUnit[k] || { ok: 0, n: 0 }; byUnit[k].n++; if (!game.wrongCards.includes(c)) byUnit[k].ok++; });
+                const unitRows = Object.entries(byUnit).sort((a, b) => (a[1].ok / a[1].n) - (b[1].ok / b[1].n) || b[1].n - a[1].n);
                 document.getElementById('mr-icon').textContent = pct >= 90 ? '🌟' : pct >= 70 ? '💪' : '🎯';
                 document.getElementById('mr-rank').textContent = pct >= 90 ? 'EXCEL·LENT' : pct >= 70 ? 'BON ENTRENAMENT' : 'SEGUEIX PRACTICANT';
                 document.getElementById('mr-headline').textContent = `${pct}% d'encerts, ${game.playerName}`;
                 document.getElementById('mr-sub').textContent = `${total} preguntes · nivell ${curLevel().name} · sense temps`;
-                S.innerHTML = stat('Encerts', `${game.p1Correct} / ${total}`, 'emerald') + stat('Fallades', total - game.p1Correct, 'rose') + stat('Millor ratxa', game.p1BestStreak + ' 🔥', 'cyan') + stat('Nivell', curLevel().name, 'amber');
+                S.innerHTML = stat('Encerts', `${game.p1Correct} / ${total}`, 'emerald') + stat('Fallades', total - game.p1Correct, 'rose') + stat('Percentatge', pct + '%', 'cyan') + stat('Nivell', curLevel().name, 'amber');
                 P.classList.remove('hidden');
                 P.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2';
-                P.innerHTML = Object.entries(bySubj).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<div class="p-3 rounded-xl bg-slate-900/80 border border-white/10 text-left"><p class="text-[11px] font-bold text-slate-300 truncate">${escHTML(k)}</p><div class="h-2 rounded-full bg-slate-800 mt-1.5 overflow-hidden"><div class="h-full bg-emerald-400" style="width:${Math.round(100 * v.ok / v.n)}%"></div></div><p class="text-[11px] text-slate-400 mt-1">${v.ok} / ${v.n}</p></div>`).join('');
-                badgeRes = awardBadges({ p1Correct: null, bestStreak: game.p1BestStreak });
-                lines = [`Entrenament: ${game.p1Correct}/${total} encerts (${pct}%)`, ...Object.entries(bySubj).map(([k, v]) => ` · ${k}: ${v.ok}/${v.n}`)];
+                P.innerHTML = `<p class="col-span-full text-left text-[11px] font-bold uppercase tracking-wider text-slate-400">Desglossament per unitat / tema</p>` + unitRows.map(([k, v]) => `<div class="p-3 rounded-xl bg-slate-900/80 border border-white/10 text-left"><p class="text-[11px] font-bold text-slate-300 truncate" title="${escHTML(k)}">${escHTML(k)}</p><div class="h-2 rounded-full bg-slate-800 mt-1.5 overflow-hidden"><div class="h-full ${v.ok === v.n ? 'bg-emerald-400' : v.ok / v.n >= 0.5 ? 'bg-amber-400' : 'bg-rose-400'}" style="width:${Math.round(100 * v.ok / v.n)}%"></div></div><p class="text-[11px] text-slate-400 mt-1">${v.ok} / ${v.n} · ${Math.round(100 * v.ok / v.n)}%</p></div>`).join('');
+                badgeRes = awardBadges({ p1Correct: null, bestStreak: 0 });
+                lines = [`Entrenament: ${game.p1Correct}/${total} encerts (${pct}%)`, ...unitRows.map(([k, v]) => ` · ${k}: ${v.ok}/${v.n}`)];
             } else { // retry
                 document.getElementById('mr-icon').textContent = game.p1Correct === total ? '🌟' : '🔁';
                 document.getElementById('mr-rank').textContent = 'REPÀS DE LES FALLADES';
                 document.getElementById('mr-headline').textContent = game.p1Correct === total ? `Ara sí, ${game.playerName}!` : `Bon repàs, ${game.playerName}`;
                 document.getElementById('mr-sub').textContent = game.p1Correct === total ? 'Has encertat totes les que havies fallat.' : 'Les que encara falles tornen a sortir a la llista.';
-                S.innerHTML = stat('Encerts', `${game.p1Correct} / ${total}`, 'emerald') + stat('Encara per repassar', game.wrongCards.length, 'rose') + stat('Millor ratxa', game.p1BestStreak + ' 🔥', 'cyan') + stat('Nivell', curLevel().name, 'amber');
-                badgeRes = awardBadges({ p1Correct: null, bestStreak: game.p1BestStreak, retry: true });
+                S.innerHTML = stat('Encerts', `${game.p1Correct} / ${total}`, 'emerald') + stat('Encara per repassar', game.wrongCards.length, 'rose') + stat('Percentatge', Math.round(100 * game.p1Correct / total) + '%', 'cyan') + stat('Nivell', curLevel().name, 'amber');
+                badgeRes = awardBadges({ p1Correct: null, bestStreak: 0, retry: true });
                 lines = [`Repàs de fallades: ${game.p1Correct}/${total} encerts`];
             }
             renderBadges('mr-badges', badgeRes);
@@ -1750,14 +1766,14 @@
             p1Correct: 0,
             p1Streak: 0,
             p1BestStreak: 0,
-            timeBank: 60, // Segundos base para el Rosco
+            timeBank: 182, // Temps garantit del Rosco (nivell Normal: 7 s/lletra) + bonus de la Ràfega
             p1Timer: null,
             p1TimeLeft: 15,
             // Fase 2 (Rosco)
             roscoItems: [], // { ...ROSCO_DATA[i], status: 'pending'|'correct'|'wrong'|'passed', userAnswer: '' }
             roscoCurrentIdx: 0,
             roscoLap: 1,
-            roscoTimeLeft: 60,
+            roscoTimeLeft: 182,
             roscoTimer: null,
             roscoActive: false
         };
@@ -1867,12 +1883,9 @@
             document.getElementById('header-name').textContent = game.playerName;
             document.getElementById('header-player-badge').classList.remove('hidden');
             document.getElementById('header-player-badge').classList.add('flex');
-            document.getElementById('header-phases').classList.remove('hidden');
-            document.getElementById('header-phases').classList.add('flex');
             document.getElementById('btn-quit').classList.remove('hidden');
             document.getElementById('btn-back').classList.remove('hidden');
             document.getElementById('btn-back').classList.add('flex');
-            document.getElementById('header-phases').classList.toggle('hidden', selModeId !== 'concurs');
 
             if (selModeId === 'equips') {
                 game.teams = teamNames.slice(0, teamCount).map((n, i) => ({ name: (n || '').trim() || 'Equip ' + TEAM_COLORS[i][0], cls: TEAM_COLORS[i][1], score: 0, streak: 0, correct: 0, asked: 0 }));
@@ -1895,10 +1908,14 @@
             game.p1Questions = questions;
             game.gold = 0;
             game.wrongCards = [];
+            leavingOK = false;
+            setHeaderMode(mode);
+            document.getElementById('p1-progress-label').textContent = { concurs: 'Progrés Ràfega', cofres: 'Progrés Cofres', entrena: 'Progrés Entrenament', equips: 'Progrés Equips', retry: 'Repàs de les fallades' }[mode] || 'Progrés';
             document.getElementById('p1-bank-box').classList.toggle('hidden', mode !== 'concurs');
             document.getElementById('p1-gold-box').classList.toggle('hidden', mode !== 'cofres');
             document.getElementById('p1-gold-box').classList.toggle('flex', mode === 'cofres');
-            document.getElementById('p1-streak-box').classList.toggle('hidden', mode === 'equips');
+            /* Entrenament i repàs, sense ratxa: practicar amb calma, sense pressió */
+            document.getElementById('p1-streak-box').classList.toggle('hidden', mode === 'equips' || mode === 'entrena' || mode === 'retry');
             document.getElementById('p1-teams-row').classList.toggle('hidden', mode !== 'equips');
             document.getElementById('p1-teams-row').classList.toggle('grid', mode === 'equips');
             if (mode === 'equips') renderTeams();
@@ -1997,8 +2014,8 @@
             game.p1TimeLeft = T;
             const ring = document.getElementById('p1-timer-ring');
             const num = document.getElementById('p1-timer-num');
-            ring.parentElement.parentElement.classList.toggle('hidden', game.mode === 'entrena' || noTime);
-            if (game.mode === 'entrena' || noTime) return;
+            ring.parentElement.parentElement.classList.toggle('hidden', game.mode === 'entrena' || game.mode === 'retry' || noTime);
+            if (game.mode === 'entrena' || game.mode === 'retry' || noTime) return;
             const circumference = 144.5;
 
             ring.style.strokeDashoffset = '0';
@@ -2076,7 +2093,7 @@
                     fbTitle.textContent = '✅ Correcte! Obre un cofre...';
                 } else {
                     playSFX('correct');
-                    fbTitle.textContent = game.mode === 'entrena' ? `✅ Correcte! (${game.p1Correct} de ${game.p1Index + 1})` : '✅ Correcte! Ja la tens.';
+                    fbTitle.textContent = (game.mode === 'entrena' || game.mode === 'retry') ? `✅ Correcte! (${game.p1Correct} de ${game.p1Index + 1})` : '✅ Correcte! Ja la tens.';
                 }
             } else if (isCorrect) {
                 game.p1Correct += 1;
@@ -2111,11 +2128,13 @@
             fbBar.classList.remove('hidden');
             updatePhase1HUD();
             {   // efectes com el Dojo: franja, moviment i espurnes (el so ja l'ha fet playSFX)
-                const streak = isCorrect && game.p1Streak > 0 && game.p1Streak % 3 === 0;
+                /* A Entrenament i al repàs, sense franja gegant ni ratxa: tapava la pregunta i l'explicació */
+                const calm = game.mode === 'entrena' || game.mode === 'retry';
+                const streak = !calm && isCorrect && game.p1Streak > 0 && game.p1Streak % 3 === 0;
                 const sub = isCorrect ? (game.mode === 'concurs' && !noTime ? (streak ? '+10 segons per al Rosco' : '+5 segons per al Rosco') : streak ? `${game.p1Streak} encerts seguits` : '')
                     : `La resposta era: ${qObj.options[qObj.answer]}`;
                 GRFx.answer(isCorrect, { silent: true, streak, el: document.getElementById('p1-question-card'), from: res && res.el || document.getElementById(`p1-opt-${selectedIdx}`),
-                    title: isCorrect ? (streak ? `Ratxa de ${game.p1Streak}!` : pickA(['Correcte!', 'Molt bé!', 'Genial!', 'Perfecte!'])) : (selectedIdx === -1 && !res ? 'Temps esgotat!' : 'Oh, no és correcte'), sub });
+                    title: calm ? false : isCorrect ? (streak ? `Ratxa de ${game.p1Streak}!` : pickA(['Correcte!', 'Molt bé!', 'Genial!', 'Perfecte!'])) : (selectedIdx === -1 && !res ? 'Temps esgotat!' : 'Oh, no és correcte'), sub: calm ? '' : sub });
             }
 
             const nextBtn = document.getElementById('btn-p1-next');
@@ -2146,6 +2165,8 @@
             document.getElementById('trans-correct').textContent = `${game.p1Correct}/10`;
             document.getElementById('trans-streak').textContent = `${game.p1BestStreak} 🔥`;
             document.getElementById('trans-bonus').textContent = `+${game.timeBank - curLevel().roscoBase}s`;
+            document.getElementById('trans-formula').textContent = noTime ? 'Sense límit de temps: fes el Rosco amb calma.'
+                : `Temps garantit: ${curLevel().roscoBase} s (${curLevel().roscoBase / 26} s per lletra) + ${game.timeBank - curLevel().roscoBase} s de bonus de la Ràfega.`;
             switchScreen('screen-transition');
         }
 
@@ -2293,14 +2314,10 @@
             }, 1000);
         }
 
-        // Normalización de texto para comparar sin tildes ni mayúsculas (ideal para 6è)
+        /* Comparació tolerant (la mateixa que la resposta escrita de kinds.js):
+           accents, majúscules, apòstrofs, espais i articles no fan fallar («Ebre» = «l'Ebre») */
         function normalizeText(str) {
-            return str
-                .toLowerCase()
-                .trim()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '')
-                .replace(/[·'’\-]/g, '');
+            return window.Kinds && Kinds.normalizeAnswer ? Kinds.normalizeAnswer(str) : String(str).toLowerCase().trim();
         }
 
         function showRoscoToast(isOk, message) {
@@ -2320,7 +2337,7 @@
             const input = document.getElementById('rosco-input');
             const rawVal = input.value.trim();
 
-            // Si pulsa Enter con campo vacío, actúa como Pasapalabra
+            // Si pulsa Enter con campo vacío, actúa como Passa-paraula
             if (!rawVal) {
                 passRoscoLetter();
                 return;
@@ -2330,7 +2347,7 @@
             item.userAnswer = rawVal;
 
             const normalizedUser = normalizeText(rawVal);
-            const matched = item.answers.some(ans => normalizeText(ans) === normalizedUser);
+            const matched = [item.displayAnswer, ...item.answers].some(ans => normalizeText(ans) === normalizedUser);
 
             if (matched) {
                 item.status = 'correct';
@@ -2353,7 +2370,7 @@
             const item = game.roscoItems[game.roscoCurrentIdx];
             item.status = 'passed';
             playSFX('pass');
-            showRoscoToast(true, `⏭️ Pasapalabra a la lletra ${item.letter}`);
+            showRoscoToast(true, `⏭️ Passa-paraula a la lletra ${item.letter}`);
             advanceToNextRoscoLetter();
         }
 
@@ -2494,6 +2511,7 @@
         }
 
         function setHeaderPhaseActive(phaseNum) {
+            if (game.mode !== 'concurs') return; /* les fases només són del Concurs */
             const p1 = document.getElementById('pill-phase-1');
             const p2 = document.getElementById('pill-phase-2');
             if (phaseNum === 1) {
@@ -2505,7 +2523,35 @@
             }
         }
 
-        function goHome() { if (window.Duel) Duel.leave(); if (window.Mini) Mini.leave(); playSFX('click'); if (!document.getElementById('screen-welcome').classList.contains('hidden')) { showLanding(); return; } resetFullApp(); }
+        /* Capçalera segons el mode: només el Concurs diu «Ràfega → Rosco» */
+        function setHeaderMode(mode) {
+            const box = document.getElementById('header-phases'), p1 = document.getElementById('pill-phase-1'),
+                  p2 = document.getElementById('pill-phase-2'), arrow = document.getElementById('pill-phase-arrow');
+            box.classList.remove('hidden'); box.classList.add('flex');
+            const concurs = mode === 'concurs';
+            p1.textContent = concurs ? '1. Ràfega Ràpida' : ({ cofres: '💰 Cofres', entrena: '🎯 Entrenament', equips: '👥 Equips', retry: '🔁 Repàs de les fallades' }[mode] || mode);
+            p2.classList.toggle('hidden', !concurs);
+            arrow.classList.toggle('hidden', !concurs);
+            if (!concurs) p1.className = 'px-3 py-1 rounded-full text-xs font-display font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 transition-all';
+        }
+
+        /* Confirmació en sortir a mitja partida (botó ←, tancar o recarregar la pàgina) */
+        let leavingOK = false;
+        function gameInProgress() {
+            return ['screen-phase1', 'screen-transition', 'screen-phase2', 'screen-duel', 'screen-mini']
+                .some(id => !document.getElementById(id).classList.contains('hidden'));
+        }
+        window.addEventListener('beforeunload', e => {
+            if (!leavingOK && gameInProgress()) { e.preventDefault(); e.returnValue = ''; }
+        });
+
+        function goHome() {
+            if (gameInProgress()) { playSFX('click'); openQuitModal(); return; }
+            if (window.Duel) Duel.leave(); if (window.Mini) Mini.leave();
+            playSFX('click');
+            if (!document.getElementById('screen-welcome').classList.contains('hidden')) { showLanding(); return; }
+            resetFullApp();
+        }
 
         function openQuitModal() {
             document.getElementById('modal-quit').classList.remove('hidden');
@@ -2516,6 +2562,7 @@
         }
 
         function resetFullApp() {
+            if (window.Duel) Duel.leave(); if (window.Mini) Mini.leave();
             clearInterval(game.p1Timer);
             clearInterval(game.roscoTimer);
             game.roscoActive = false;
@@ -2531,7 +2578,7 @@
             if ((window.GR && GR.acc) || guestMode) showWelcome(); else showLanding();
         }
 
-        // Atajos de teclado: 1-4 / A-D en Fase 1, y Barra Espaciadora para Pasapalabra en Fase 2
+        // Atajos de teclado: 1-4 / A-D en Fase 1, y Barra Espaciadora para Passa-paraula en Fase 2
         document.addEventListener('keydown', (e) => {
             // Fase 1 atajos
             if (!document.getElementById('screen-phase1').classList.contains('hidden')) {
@@ -2549,7 +2596,7 @@
                 }
             }
 
-            // Fase 2 atajo Pasapalabra con barra espaciadora si el input está vacío
+            // Fase 2 atajo Passa-paraula con barra espaciadora si el input está vacío
             if (!document.getElementById('screen-phase2').classList.contains('hidden') && game.roscoActive) {
                 const input = document.getElementById('rosco-input');
                 if (e.code === 'Space' && input.value.trim() === '') {
@@ -2609,10 +2656,10 @@
             showLanding();
         };
     </script>
-    <script src="course.js?v=31"></script>
-    <script src="duel.js?v=31"></script>
-    <script src="notif.js?v=31"></script>
-    <script src="minidata.js?v=31"></script>
-    <script src="mini.js?v=31"></script>
+    <script src="course.js?v=32"></script>
+    <script src="duel.js?v=32"></script>
+    <script src="notif.js?v=32"></script>
+    <script src="minidata.js?v=32"></script>
+    <script src="mini.js?v=32"></script>
 </body>
 </html>

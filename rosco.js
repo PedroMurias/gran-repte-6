@@ -1,6 +1,8 @@
 /* Banc del Rosco · 6è
    [lletra, tipus ('s' comença / 'c' conté), assignatura, pista, [respostes vàlides], resposta mostrada]
-   assignatura: medi · ca · es · ma · en · cap · irr */
+   assignatura: medi · ca · es · ma · en · cap · irr
+   La comparació és tolerant (accents, majúscules, apòstrofs i articles: «Ebre» = «l'Ebre»);
+   a [respostes vàlides] s'hi poden afegir sinònims o formes alternatives. */
 window.ROSCO_BANK=[
 /* ---------- MEDI ---------- */
 ['A','s','medi',"Capa de gasos que envolta la Terra.",['atmosfera'],'Atmosfera'],
@@ -67,7 +69,7 @@ window.ROSCO_BANK=[
 ['X','s','medi',"Conjunt de cadenes alimentàries d'un ecosistema relacionades entre si.",['xarxa trofica','xarxa alimentaria','xarxa'],'Xarxa tròfica'],
 ['Y','c','medi',"Conté la Y: òrgan que filtra la sang i fabrica l'orina.",['ronyo','ronyons'],'Ronyó'],
 ['Y','c','medi',"Conté la Y: gran elevació del terreny.",['muntanya'],'Muntanya'],
-['Z','c','medi',"Conté la Z: gas de l'atmosfera que ens protegeix dels raigs ultraviolats del Sol.",['ozo','capa dozo'],'Ozó'],
+['Z','c','medi',"Conté la Z: gas de l'atmosfera que ens protegeix dels raigs ultraviolats del Sol.",['ozo','capa d\'ozó'],'Ozó'],
 ['Z','s','medi',"Animal herbívor de la sabana, amb ratlles blanques i negres.",['zebra'],'Zebra'],
 /* ---------- LLENGUA CATALANA ---------- */
 ['A','s','ca',"Paraula que diu com és el nom, com «valent» o «alt».",['adjectiu'],'Adjectiu'],
@@ -83,7 +85,7 @@ window.ROSCO_BANK=[
 ['S','s','ca',"Paraula que vol dir el mateix que una altra.",['sinonim'],'Sinònim'],
 ['T','s','ca',"Frase destacada que encapçala una notícia.",['titular'],'Titular'],
 ['V','s','ca',"Paraula que expressa una acció, com «córrer».",['verb'],'Verb'],
-['X','c','ca',"Conté la X: signe (!) que expressa sorpresa o emoció.",['exclamacio','signe dexclamacio'],'Exclamació'],
+['X','c','ca',"Conté la X: signe (!) que expressa sorpresa o emoció.",['exclamacio','signe d\'exclamació'],'Exclamació'],
 /* ---------- LENGUA CASTELLANA ---------- */
 ['A','s','es',"Palabra que significa lo contrario de otra.",['antonimo'],'Antónimo'],
 ['D','s','es',"Unión de dos vocales en una misma sílaba, como en «puerta».",['diptongo'],'Diptongo'],

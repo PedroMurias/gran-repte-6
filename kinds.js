@@ -15,15 +15,39 @@ window.Kinds = (function () {
   const course = () => (window.Course && Course.curCourse && Course.curCourse()) || 6;
   const lvlId = () => (typeof curLevel === 'function' ? curLevel().id : 'normal');
 
-  /* ---------- comparar respostes escrites ---------- */
+  /* ---------- comparar respostes escrites ----------
+     Tolerància pensada per a Primària: no fan fallar una resposta les
+     majúscules, els accents, els apòstrofs (recte o tipogràfic), els espais,
+     els guions, el punt volat ni els articles («Ebre» = «l'Ebre» = «L'EBRE»;
+     «Generalitat» = «la Generalitat»; «Seu d'Urgell» = «la Seu d'Urgell»).
+     Excepció: a les preguntes d'ortografia o accentuació els accents sí que
+     compten, perquè són justament el que es pregunta (strictAcc). */
   const strip = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
   const low = s => String(s).toLowerCase().trim().replace(/\s+/g, ' ').replace(/[’`´]/g, "'");
   const numOf = s => { s = String(s).replace(/\s/g, ''); if (!/^-?[\d.,]+$/.test(s)) return null; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); const v = parseFloat(s); return isNaN(v) ? null : v; };
   const strictAcc = c => { const f = c.options.map(o => strip(low(o))); return new Set(f).size < f.length || /ortograf|accent|diacr|tilde/i.test(c.cat + ' ' + c.q); };
-  function accepted(c) { const a = String(c.options[c.answer]); return [a, ...a.split(/\s*\/\s*/)].filter(Boolean); }
+  /* Articles i contraccions que es poden ometre o afegir sense canviar la resposta */
+  const ARTICLES = new Set(['el', 'la', 'els', 'les', 'lo', 'los', 'las', 'un', 'una', 'uns', 'unes', 'en', 'na', 'the', 'a', 'an', 'de', 'del', 'dels', 'al', 'als', 'pel', 'pels']);
+  function normalizeAnswer(s, keepAccents) {
+    let t = String(s == null ? '' : s).toLowerCase().trim().replace(/[’‘`´ʼ]/g, "'");
+    if (!keepAccents) t = strip(t);
+    /* l'Ebre -> ebre · d'Urgell -> urgell · cel·lula -> cellula (sense punt volat ni apòstrof) */
+    const toks = t.split(/[\s\-–—_]+/).map(w => w.replace(/^(?:l|d|n)'/, '').replace(/[^\p{L}\p{N}]/gu, '')).filter(Boolean);
+    const core = toks.filter(w => !ARTICLES.has(w));
+    /* Si la resposta és només un article («el», «la»...), no el traiem */
+    return (core.length ? core : toks).join('');
+  }
+  /* Pista de lletres sense comptar article ni apòstrof: «l'Ebre» -> E · 4 lletres */
+  function answerHint(a) {
+    const core = String(a == null ? '' : a).trim().replace(/^(?:l|d|n)['’]/i, '').replace(/^(?:el|la|els|les|los|las|the|un|una|en|na)\s+/i, '');
+    const letters = core.replace(/[^\p{L}\p{N}]/gu, '');
+    return { first: (letters[0] || '').toUpperCase(), n: letters.length };
+  }
+  /* Alternatives vàlides: les de la resposta separades amb «/» i el camp opcional alt/alternatives de la targeta */
+  function accepted(c) { const a = String(c.options[c.answer]); return [a, ...a.split(/\s*\/\s*/), ...(c.alt || []), ...(c.alternatives || [])].filter(Boolean); }
   function same(c, typed) {
-    const t = low(typed); if (!t) return false; const sa = strictAcc(c);
-    return accepted(c).some(a => { const na = numOf(a), nt = numOf(t); if (na != null && nt != null) return Math.abs(na - nt) < 1e-9; return sa ? low(a) === t : strip(low(a)) === strip(t); });
+    const t = String(typed == null ? '' : typed).trim(); if (!t) return false; const sa = strictAcc(c);
+    return accepted(c).some(a => { const na = numOf(a), nt = numOf(t); if (na != null && nt != null) return Math.abs(na - nt) < 1e-9; return normalizeAnswer(a, sa) === normalizeAnswer(t, sa); });
   }
 
   /* ---------- quines preguntes es poden transformar ---------- */
@@ -36,7 +60,7 @@ window.Kinds = (function () {
     const okWord = w => /^[\p{L}][\p{L}'’·-]{1,13}$/u.test(w) || /^-?\d[\d.,]{0,8}$/.test(w);
     if (!parts.every(okWord)) return false;
     if (!/^-?\d/.test(a) && /^\p{Lu}/u.test(a) && !/^\p{Lu}+$/u.test(a) && !/de quin país|capital|país|country|ciutat|ciudad|city|comarca|comunitat|riu|río|river/i.test(c.q)) return false;
-    if (c.options.filter((o, i) => i !== c.answer).some(o => low(o) === low(a))) return false;
+    if (c.options.filter((o, i) => i !== c.answer).some(o => normalizeAnswer(o) === normalizeAnswer(a))) return false;
     return true;
   }
   const spellable = c => writable(c) && /^[\p{L}]{3,10}$/u.test(String(c.options[c.answer]).trim());
@@ -94,7 +118,7 @@ window.Kinds = (function () {
         done(ok, ok ? null : (v ? c.prop : `«${c.options[c.answer]}» — ${T(lg, 'no')}`), b);
       });
     } else if (c.kind === 'write') {
-      const a = String(c.options[c.answer]), L = lvlId(), hint = L === 'facil' ? `${T(lg, 'first')} «${a[0].toUpperCase()}» · ${a.length} ${T(lg, 'letters')}` : L === 'normal' && !/^-?\d/.test(a) ? `${a.length} ${T(lg, 'letters')}` : '';
+      const a = String(c.options[c.answer]), L = lvlId(), ah = answerHint(a.split(/\s*\/\s*/)[0]), hint = L === 'facil' ? `${T(lg, 'first')} «${ah.first}» · ${ah.n} ${T(lg, 'letters')}` : L === 'normal' && !/^-?\d/.test(a) ? `${ah.n} ${T(lg, 'letters')}` : '';
       grid.innerHTML = `<form id="k-form" class="flex flex-col sm:flex-row gap-3" autocomplete="off"><input id="k-in" type="text" inputmode="${/^-?\d/.test(a) ? 'decimal' : 'text'}" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${T(lg, 'write')}…" class="flex-1 min-w-0 px-5 py-4 rounded-2xl mj-w border-2 border-blue-300 focus:border-blue-500 outline-none font-display font-black text-2xl sm:text-3xl" style="color:#0E1B5B"><button type="submit" class="${BTN} px-7 py-4 text-xl bg-gradient-to-r from-cyan-500 to-blue-600 border-blue-700 btn-arcade" style="color:#fff">${T(lg, 'check')} ✓</button></form>${hint ? `<p class="mt-2 text-base font-bold k-muted">💡 ${E(hint)}</p>` : ''}<div id="k-res"></div>`;
       const f = grid.querySelector('#k-form'), inp = grid.querySelector('#k-in');
       setTimeout(() => { try { inp.focus(); } catch (e) { /* */ } }, 60);
@@ -145,5 +169,5 @@ window.Kinds = (function () {
     } else if (c.kind === 'spell') spellPaint(); else if (c.kind === 'order') orderPaint();
   }
   function timeout(c) { if (cur && cur.c === c && !cur.over) lock(c, false); }
-  return { mix, render, timeout, extraTime, same, writable, _cur: () => cur };
+  return { mix, render, timeout, extraTime, same, writable, normalizeAnswer, answerHint, _cur: () => cur };
 })();
