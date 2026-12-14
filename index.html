@@ -552,9 +552,16 @@
                 </div>
                 <div id="mode-selector" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 <div id="mode-how" class="mt-4 p-4 sm:p-5 rounded-2xl border-2 border-amber-400/60 bg-amber-400/10"></div>
+                <div id="rosco-subject-setup" class="hidden mt-3">
+                    <p class="text-xs font-bold text-slate-400">⭕ Tema del Rosco</p>
+                    <p class="text-[11px] text-slate-500 mb-2">Objectiu: que el Rosco sigui de tot una mica o només d'una assignatura, amb la cobertura real del banc de paraules.</p>
+                    <div id="rosco-subject-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+                    <p id="rosco-subject-note" class="text-[11px] font-semibold text-slate-400 mt-2"></p>
+                </div>
                 <div id="train-setup" class="hidden mt-3 flex items-center gap-2 flex-wrap">
                     <span class="text-xs font-bold text-slate-400">Preguntes:</span>
                     <div id="train-count" class="flex gap-1.5"></div>
+                    <span id="train-repas-info" class="hidden text-[11px] font-bold text-fuchsia-300"></span>
                 </div>
                 <div id="rosco-teams-setup" class="hidden mt-3 space-y-2">
                     <p class="text-xs font-bold text-slate-400">Dos equips per al Rosco (noms editables):</p>
@@ -666,9 +673,12 @@
             <div id="p1-question-card" class="glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden">
                 <!-- Cabecera de tarjeta: Categoría + Temporizador Circular -->
                 <div class="flex items-center justify-between gap-4 mb-5">
+                    <div class="flex items-center gap-2 flex-wrap">
                     <span id="p1-cat-badge" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-display font-extrabold text-xs sm:text-sm">
                         <span>🌿</span> Medi Natural
                     </span>
+                    <span id="p1-repas-pill" class="hidden px-2.5 py-1.5 rounded-lg bg-fuchsia-500/20 border border-fuchsia-400/40 text-fuchsia-200 text-[11px] font-display font-extrabold">🔁 Repàs</span>
+                    </div>
 
                     <!-- Temporizador Circular SVG (15s) -->
                     <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
@@ -818,6 +828,7 @@
                                     <span id="rosco-subject-label" class="text-xs font-semibold text-slate-400">
                                         🌿 Medi Natural
                                     </span>
+                                    <span id="rosco-fb-tag" class="hidden px-1.5 py-0.5 rounded-md bg-amber-400/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold align-middle">banc general</span>
                                 </div>
                             </div>
                             <span id="rosco-lap-badge" class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-bold text-slate-400">
@@ -831,6 +842,9 @@
                                 Carregant definició del Rosco...
                             </p>
                         </div>
+
+                        <!-- Pista automàtica de la dificultat adaptativa (només Rosco de Concurs) -->
+                        <p id="rosco-adapt-hint" class="hidden text-sm font-bold text-amber-200 bg-amber-400/10 border border-amber-400/30 rounded-xl px-3.5 py-2"></p>
 
                         <!-- Feedback fugaz de la palabra anterior -->
                         <div id="rosco-last-toast" class="hidden px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-between">
@@ -1094,21 +1108,21 @@
         </div>
     </div>
 
-    <script src="q.js?v=32"></script>
-    <script src="content.js?v=32"></script>
-    <script src="flags.js?v=32"></script>
-    <script src="photos.js?v=32"></script>
-    <script src="gen.js?v=32"></script>
-    <script src="gen2.js?v=32"></script>
-    <script src="blocks.js?v=32"></script>
-    <script src="fx.js?v=32"></script>
-    <script src="kinds.js?v=32"></script>
-    <script src="rosco.js?v=32"></script>
-    <script src="en6.js?v=32"></script>
-    <script src="en6_en.js?v=32"></script>
-    <script src="q_llengues6.js?v=32"></script>
-    <script src="q_mates6.js?v=32"></script>
-    <script src="gr.js?v=32"></script>
+    <script src="q.js?v=33"></script>
+    <script src="content.js?v=33"></script>
+    <script src="flags.js?v=33"></script>
+    <script src="photos.js?v=33"></script>
+    <script src="gen.js?v=33"></script>
+    <script src="gen2.js?v=33"></script>
+    <script src="blocks.js?v=33"></script>
+    <script src="fx.js?v=33"></script>
+    <script src="kinds.js?v=33"></script>
+    <script src="rosco.js?v=33"></script>
+    <script src="en6.js?v=33"></script>
+    <script src="en6_en.js?v=33"></script>
+    <script src="q_llengues6.js?v=33"></script>
+    <script src="q_mates6.js?v=33"></script>
+    <script src="gr.js?v=33"></script>
     <script>
         /* =========================================================================
            1. BANCO DE DATOS EDUCATIVO - 6È DE PRIMÀRIA (CATALUNYA)
@@ -1280,20 +1294,62 @@
         }
 
         /* Fase 2: un rosco nou a cada partida, amb paraules de les assignatures triades */
+        /* Tema del Rosco: 'mix' = les assignatures triades a dalt; o una assignatura concreta.
+           El banc només té metadada d'assignatura (no d'unitat): la cobertura que es mostra
+           al selector es calcula del banc real (entrades i lletres amb paraula per assignatura).
+           Si el tema triat no té paraula per a una lletra, aquella lletra es completa amb el
+           banc general i queda marcada (fb) perquè es vegi a la pista. */
+        const ROSCO_SUBJ_ORDER = ['medi', 'ca', 'es', 'ma', 'en', 'cap', 'irr'];
+        const roscoSubjName = k => (ROSCO_LABEL[k] || k).replace(/^\S+\s+/, '');
+        let roscoSubject = (() => { try { return localStorage.getItem('egr6_rosco_tema') || 'mix'; } catch (e) { return 'mix'; } })();
+        const roscoSubjectActive = () => roscoSubject !== 'mix' && window.ROSCO_BANK.some(r => r[2] === roscoSubject) ? roscoSubject : 'mix';
+        function roscoCoverage(k) {
+            const rows = window.ROSCO_BANK.filter(r => r[2] === k);
+            return { n: rows.length, letters: new Set(rows.map(r => r[0])).size };
+        }
+        function setRoscoSubject(k) {
+            roscoSubject = k;
+            try { localStorage.setItem('egr6_rosco_tema', k); } catch (e) { /* */ }
+            playSFX('click'); renderRoscoSubject();
+        }
+        function renderRoscoSubject() {
+            const box = document.getElementById('rosco-subject-grid'); if (!box) return;
+            const keys = [...new Set(window.ROSCO_BANK.map(r => r[2]))].sort((a, b) => (ROSCO_SUBJ_ORDER.indexOf(a) + 1 || 99) - (ROSCO_SUBJ_ORDER.indexOf(b) + 1 || 99) || roscoSubjName(a).localeCompare(roscoSubjName(b)));
+            const cur = roscoSubjectActive();
+            const chip = (k, label, sub) => `<button type="button" data-rosco-subj="${k}" class="p-3 rounded-2xl border-2 flex flex-col items-center gap-1 text-center transition ${cur === k ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-md shadow-cyan-500/15' : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:border-slate-600'}">
+                <span class="text-sm font-display font-bold leading-tight">${label}</span><span class="text-[10px] font-bold ${cur === k ? 'text-cyan-200' : 'text-slate-500'}">${sub}</span></button>`;
+            box.innerHTML = chip('mix', '🎲 Tot barrejat', 'segons les assignatures triades') + keys.map(k => { const c = roscoCoverage(k); return chip(k, ROSCO_LABEL[k] || k, `${c.n} paraules · ${c.letters}/26 lletres`); }).join('');
+            const note = document.getElementById('rosco-subject-note'); if (!note) return;
+            if (cur === 'mix') note.textContent = 'El Rosco es construeix amb les assignatures i els blocs triats als passos 3 i 4.';
+            else { const c = roscoCoverage(cur), nm = roscoSubjName(cur);
+                note.textContent = c.letters >= 26 ? `✅ ${nm} té paraula per a les 26 lletres: el Rosco serà tot de ${nm}.`
+                    : `⚠️ ${nm} només té paraula per a ${c.letters} de les 26 lletres. Les lletres que falten es completaran amb paraules del banc general, i a la pista es marcarà que són del banc general.`; }
+        }
         function buildRoscoData() {
             const keys = new Set(activeSources().flatMap(({ src }) => src.rosco));
             const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
-            return letters.filter(L => window.ROSCO_BANK.some(r => r[0] === L)).map(L => {
-                let c = window.ROSCO_BANK.filter(r => r[0] === L && keys.has(r[2]));
-                if (!c.length) c = window.ROSCO_BANK.filter(r => r[0] === L && r[2] === 'medi');
-                if (!c.length) c = window.ROSCO_BANK.filter(r => r[0] === L);
+            const subj = roscoSubjectActive();
+            const LV = curLevel();
+            const lvOf = r => (window.ROSCO_LVL || {})[r[0] + '|' + r[5]] || 2;
+            const pickWord = c => {
                 // Nivell: en difícil surten més pistes de «conté la lletra» (més difícils); en fàcil, només de «comença per»
-                const LV = curLevel(), pc = LV.roscoC, cc = c.filter(r => r[1] === 'c'), cs = c.filter(r => r[1] !== 'c');
+                const pc = LV.roscoC, cc = c.filter(r => r[1] === 'c'), cs = c.filter(r => r[1] !== 'c');
                 if (cc.length && cs.length) c = Math.random() < pc ? cc : cs;
                 // i cada paraula té el seu nivell (1 fàcil · 2 · 3 difícil): es tria amb el mateix pes que les preguntes
-                const lvOf = r => (window.ROSCO_LVL || {})[r[0] + '|' + r[5]] || 2;
-                const r = c.map(x => ({ x, k: Math.random() * ((LV.w[lvOf(x)] || 0) + 0.15) })).sort((a, b) => b.k - a.k)[0].x;
-                return { letter: L, type: r[1] === 'c' ? 'contain' : 'start', subject: ROSCO_LABEL[r[2]] || r[2], clue: r[3], answers: r[4], displayAnswer: r[5] };
+                return c.map(x => ({ x, k: Math.random() * ((LV.w[lvOf(x)] || 0) + 0.15) })).sort((a, b) => b.k - a.k)[0].x;
+            };
+            return letters.filter(L => window.ROSCO_BANK.some(r => r[0] === L)).map(L => {
+                let c;
+                if (subj !== 'mix') {
+                    c = window.ROSCO_BANK.filter(r => r[0] === L && r[2] === subj);
+                    if (!c.length) c = window.ROSCO_BANK.filter(r => r[0] === L);
+                } else {
+                    c = window.ROSCO_BANK.filter(r => r[0] === L && keys.has(r[2]));
+                    if (!c.length) c = window.ROSCO_BANK.filter(r => r[0] === L && r[2] === 'medi');
+                    if (!c.length) c = window.ROSCO_BANK.filter(r => r[0] === L);
+                }
+                const r = pickWord(c);
+                return { letter: L, type: r[1] === 'c' ? 'contain' : 'start', subject: ROSCO_LABEL[r[2]] || r[2], subjectKey: r[2], fb: subj !== 'mix' && r[2] !== subj, clue: r[3], answers: r[4], displayAnswer: r[5] };
             });
         }
 
@@ -1336,7 +1392,13 @@
             const ts = document.getElementById('teams-setup');
             ts.classList.toggle('hidden', selModeId !== 'equips');
             document.getElementById('rosco-teams-setup').classList.toggle('hidden', selModeId !== 'roscoequips');
+            document.getElementById('rosco-subject-setup').classList.toggle('hidden', selModeId !== 'concurs' && selModeId !== 'roscoequips');
+            renderRoscoSubject();
             document.getElementById('train-setup').classList.toggle('hidden', selModeId !== 'entrena');
+            { const ti = document.getElementById('train-repas-info');
+              if (ti) { const n = failsCountFor((document.getElementById('input-player-name') || {}).value || (typeof game !== 'undefined' ? game.playerName : ''));
+                ti.textContent = n ? `🔁 Tens ${n} ${n > 1 ? 'fallades' : 'fallada'} per repassar: a Entrenament sortiran primer, amb la pastilla «🔁 Repàs», i si les encertes s'esborren.` : '';
+                ti.classList.toggle('hidden', !n); } }
             document.getElementById('train-count').innerHTML = [10,20,30,50].map(n => `<button type="button" data-train-count="${n}" class="px-3 h-9 rounded-lg border-2 font-display font-black text-sm ${trainCount === n ? 'bg-cyan-500/25 border-cyan-400 text-white' : 'bg-slate-950/60 border-slate-700 text-slate-400'}">${n}</button>`).join('');
             document.getElementById('team-count').innerHTML = [2,3,4].map(n => `<button type="button" data-team-count="${n}" class="w-9 h-9 rounded-lg border-2 font-display font-black text-sm ${teamCount === n ? 'bg-cyan-500/25 border-cyan-400 text-white' : 'bg-slate-950/60 border-slate-700 text-slate-400'}">${n}</button>`).join('');
             document.getElementById('team-names').innerHTML = teamNames.slice(0, teamCount).map((n, i) => `
@@ -1354,6 +1416,7 @@
             const l = e.target.closest('[data-level]'); if (l) { selLevelId = l.dataset.level; playSFX('click'); renderModeSelector(); return; }
             const t = e.target.closest('[data-team-count]'); if (t) { teamCount = +t.dataset.teamCount; playSFX('click'); renderModeSelector(); return; }
             const tc = e.target.closest('[data-train-count]'); if (tc) { trainCount = +tc.dataset.trainCount; playSFX('click'); renderModeSelector(); }
+            const rs = e.target.closest('[data-rosco-subj]'); if (rs) { setRoscoSubject(rs.dataset.roscoSubj); return; }
         });
         document.addEventListener('input', e => { const i = e.target.dataset && e.target.dataset.teamName; if (i != null) teamNames[+i] = e.target.value; });
 
@@ -1466,6 +1529,63 @@
             playSFX('correct');
             startQuiz('retry', shuffle(cards));
         }
+
+        /* =========================================================================
+           «LA LLETRA QUE ET PERSIGUEIX»: les fallades es guarden en aquest
+           dispositiu, per jugador (la mateixa clau base que les insígnies), amb
+           un màxim de 40. Es registren les targetes fallades a Concurs, Cofres,
+           Entrenament i Repàs, i les lletres del Rosco de Concurs no encertades
+           (fallades o passa-paraula). El Rosco per equips NO registra res: és un
+           dispositiu de classe, no d'un jugador.
+           A Entrenament, les fallades tornen a sortir primer (com a molt, la
+           meitat de la sessió) amb la pastilla discreta «🔁 Repàs»; si
+           s'encerten en aquest repàs, s'esborren de la llista.
+           ========================================================================= */
+        const FAIL_MAX = 40;
+        const failStoreKey = () => badgeKey() + '_fallades';
+        const failKeyOf = e => e.t === 'rosco' ? `R|${e.letter}|${e.displayAnswer}` : `Q|${e.card.q}`;
+        function loadFails() { try { const a = JSON.parse(localStorage.getItem(failStoreKey())); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+        function saveFails(a) { try { localStorage.setItem(failStoreKey(), JSON.stringify(a.slice(-FAIL_MAX))); } catch (e) { /* sense emmagatzematge */ } }
+        function registerFail(entry) {
+            if (!entry) return;
+            const a = loadFails(), k = failKeyOf(entry), i = a.findIndex(x => failKeyOf(x) === k);
+            if (i >= 0) a.splice(i, 1); // si ja hi era, es refresca i passa al final
+            a.push(entry); saveFails(a);
+        }
+        function clearFailKey(k) { const a = loadFails(), b = a.filter(x => failKeyOf(x) !== k); if (b.length !== a.length) saveFails(b); }
+        /* Còpia neta d'una targeta per guardar-la (sense l'estat de la partida) */
+        function failCardSnapshot(c) {
+            return { cat: c.cat, unit: c.unit, icon: c.icon, color: c.color, q: c.q, options: c.options.slice(), answer: c.answer, info: c.info, lang: c.lang, lvl: c.lvl, alt: c.alt || null, img: c.img || null, credit: c.credit || null, emo: c.emo || null, pre: c.pre || null, tb: c.tb || null };
+        }
+        function registerCardFail(c) {
+            if (!c || !c.options || c.options.length < 2) return; // p. ex. les targetes d'ordenar no es poden re-servir com a opció múltiple
+            if (c.repasEntry) { registerFail(c.repasEntry); return; } // torna a fallar una de repàs: es refresca l'entrada original
+            registerFail({ t: 'card', card: failCardSnapshot(c) });
+        }
+        function clearCardFail(c) {
+            if (c.repasKey) clearFailKey(c.repasKey);
+            clearFailKey('Q|' + c.q);
+        }
+        function registerRoscoFails() {
+            game.roscoItems.filter(i => i.status === 'wrong' || i.status === 'passed')
+                .forEach(i => registerFail({ t: 'rosco', letter: i.letter, type: i.type, subjectKey: i.subjectKey, subject: i.subject, clue: i.clue, answers: i.answers.slice(), displayAnswer: i.displayAnswer }));
+        }
+        /* Targetes de repàs per a Entrenament: les fallades guardades, en ordre, per sortir primer */
+        function buildReviewCards(max) {
+            if (max <= 0) return [];
+            return loadFails().slice(0, max).map(e => {
+                if (e.t === 'rosco') {
+                    const pool = window.ROSCO_BANK.filter(r => r[2] === e.subjectKey && r[5] !== e.displayAnswer);
+                    const src = pool.length >= 3 ? pool : window.ROSCO_BANK.filter(r => r[5] !== e.displayAnswer);
+                    const wrong = shuffle(src.slice()).slice(0, 3).map(r => r[5]);
+                    const order = shuffle([e.displayAnswer, ...wrong].map((t, i) => ({ t, ok: i === 0 })));
+                    return { cat: `Rosco · lletra ${e.letter}`, unit: 'Rosco', icon: '⭕', color: 'purple', q: e.clue, options: order.map(o => o.t), answer: order.findIndex(o => o.ok), info: `Era una paraula del Rosco (${e.subject}).`, lang: e.subjectKey === 'en' || e.subjectKey === 'irr' ? 'en' : e.subjectKey === 'es' ? 'es' : 'ca', lvl: 2, alt: null, img: null, credit: null, emo: null, pre: null, tb: null, repas: true, repasKey: failKeyOf(e), repasEntry: e };
+                }
+                const c = e.card, order = shuffle(c.options.map((t, i) => ({ t, ok: i === c.answer })));
+                return { ...c, options: order.map(o => o.t), answer: order.findIndex(o => o.ok), repas: true, repasKey: failKeyOf(e), repasEntry: e };
+            });
+        }
+        function failsCountFor(name) { try { const a = JSON.parse(localStorage.getItem('egr6_' + (name || '').trim().toLowerCase() + '_fallades')); return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; } }
 
         /* ---- Cofres ---- */
         const CHEST_OUTCOMES = [
@@ -1979,7 +2099,11 @@
             } else if (selModeId === 'cofres') {
                 startQuiz('cofres', Kinds.mix(buildPhase1Questions(12), 'cofres'));
             } else if (selModeId === 'entrena') {
-                startQuiz('entrena', Kinds.mix(buildPhase1Questions(trainCount), 'entrena'));
+                /* «La lletra que et persegueix»: les fallades guardades surten primer (com a molt, la meitat de la sessió) */
+                const review = buildReviewCards(Math.floor(trainCount / 2));
+                const rq = new Set(review.map(c => c.q));
+                const fresh = Kinds.mix(buildPhase1Questions(trainCount).filter(c => !rq.has(c.q)), 'entrena').slice(0, trainCount - review.length);
+                startQuiz('entrena', [...review, ...fresh]);
             } else {
                 startQuiz('concurs', Kinds.mix(buildPhase1Questions(10), 'concurs'));
             }
@@ -2053,6 +2177,7 @@
             const badge = document.getElementById('p1-cat-badge');
             badge.className = `inline-flex items-center gap-2 px-4 py-2 rounded-xl border font-display font-extrabold text-sm sm:text-base ${colorMap[qObj.color] || colorMap.emerald}`;
             badge.innerHTML = `<span>${qObj.icon}</span> ${qObj.cat}`;
+            document.getElementById('p1-repas-pill').classList.toggle('hidden', !qObj.repas);
 
             document.getElementById('p1-question-text').textContent = qObj.q;
             renderQExtra(document.getElementById('p1-question-extra'), qObj);
@@ -2160,6 +2285,13 @@
 
             if (!isCorrect) game.wrongCards.push(qObj);
             else if (game.mode === 'retry') game.wrongCards = game.wrongCards.filter(c => c !== qObj);
+
+            /* «La lletra que et persegueix»: registra les fallades i esborra les repassades.
+               Mai a Equips (mode de classe, sense jugador individual). */
+            if (game.mode === 'concurs' || game.mode === 'cofres' || game.mode === 'entrena' || game.mode === 'retry') {
+                if (!isCorrect) registerCardFail(qObj);
+                else if (game.mode === 'entrena' || game.mode === 'retry') clearCardFail(qObj);
+            }
 
             if (isCorrect && game.mode !== 'concurs') {
                 game.p1Correct += 1;
@@ -2269,6 +2401,7 @@
             game.roscoLap = 1;
             game.roscoTimeLeft = game.timeBank;
             game.roscoActive = true;
+            game.roscoFailsSaved = false;
 
             switchScreen('screen-phase2');
             setHeaderPhaseActive(2);
@@ -2340,6 +2473,32 @@
             document.getElementById('rosco-count-pending').textContent = pendingCount;
         }
 
+        /* Dificultat adaptativa, només al Rosco de Concurs (el d'equips no es toca):
+           amb un mínim de 3 lletres resoltes, si l'encert és ≥80% la paraula pendent
+           se substitueix per una de nivell 3 de la mateixa lletra i assignatura;
+           si és ≤40%, per una de nivell 1 i es mostra la pista automàtica
+           «és de {assignatura} i té {N} lletres». */
+        function roscoAdapt(item) {
+            item.hint = null;
+            const done = game.roscoItems.filter(i => i.status === 'correct' || i.status === 'wrong');
+            if (done.length < 3) return;
+            const rate = done.filter(i => i.status === 'correct').length / done.length;
+            const lvOf = r => (window.ROSCO_LVL || {})[r[0] + '|' + r[5]] || 2;
+            const swap = lvl => {
+                const alt = window.ROSCO_BANK.filter(r => r[0] === item.letter && r[2] === item.subjectKey && lvOf(r) === lvl && r[5] !== item.displayAnswer);
+                if (!alt.length) return;
+                const r = alt[Math.floor(Math.random() * alt.length)];
+                item.type = r[1] === 'c' ? 'contain' : 'start'; item.clue = r[3]; item.answers = r[4]; item.displayAnswer = r[5];
+                item.fb = roscoSubjectActive() !== 'mix' && item.subjectKey !== roscoSubjectActive();
+            };
+            if (rate >= 0.8) swap(3);
+            else if (rate <= 0.4) {
+                swap(1);
+                const n = window.Kinds && window.Kinds.answerHint ? window.Kinds.answerHint(item.displayAnswer).n : item.displayAnswer.replace(/[^A-Za-zÀ-ÿ0-9]/g, '').length;
+                item.hint = `és de ${roscoSubjName(item.subjectKey)} i té ${n} lletres`;
+            }
+        }
+
         function updateRoscoClueUI() {
             const clueCard = document.getElementById('rosco-clue-card');
             clueCard.classList.remove('question-enter');
@@ -2347,11 +2506,16 @@
             clueCard.classList.add('question-enter');
             const current = game.roscoItems[game.roscoCurrentIdx];
             if (!current) return;
+            roscoAdapt(current);
 
             document.getElementById('rosco-active-letter-box').textContent = current.letter;
             document.getElementById('rosco-condition-label').textContent =
                 current.type === 'start' ? `COMENÇA PER LA ${current.letter}` : `CONTÉ LA ${current.letter}`;
             document.getElementById('rosco-subject-label').textContent = current.subject;
+            document.getElementById('rosco-fb-tag').classList.toggle('hidden', !current.fb);
+            const hintEl = document.getElementById('rosco-adapt-hint');
+            if (current.hint) { hintEl.textContent = `💡 Pista extra: la paraula ${current.hint}.`; hintEl.classList.remove('hidden'); }
+            else hintEl.classList.add('hidden');
             document.getElementById('rosco-clue-text').textContent = current.clue;
             speak(current.clue, /English|Verbs/.test(current.subject) ? 'en' : /Castellano/.test(current.subject) ? 'es' : 'ca');
             document.getElementById('rosco-lap-badge').textContent = `Volta ${game.roscoLap}`;
@@ -2436,6 +2600,7 @@
 
             if (matched) {
                 item.status = 'correct';
+                clearFailKey(`R|${item.letter}|${item.displayAnswer}`); // si et perseguia, ja no
                 playSFX('correct');
                 showRoscoToast(true, `✅ ${item.letter}: ${item.displayAnswer}`);
             } else {
@@ -2480,6 +2645,8 @@
         function endRoscoGame() {
             game.roscoActive = false;
             clearInterval(game.roscoTimer);
+            /* «La lletra que et persegueix»: guarda les lletres no encertades d'aquest Rosco (només Concurs; el d'equips té la seva pròpia fi i no registra) */
+            if (!game.roscoFailsSaved) { game.roscoFailsSaved = true; registerRoscoFails(); }
             refreshRoscoNodesStyle();
             setTimeout(() => showFinalResults(), 700);
         }
@@ -2938,10 +3105,10 @@
             showLanding();
         };
     </script>
-    <script src="course.js?v=32"></script>
-    <script src="duel.js?v=32"></script>
-    <script src="notif.js?v=32"></script>
-    <script src="minidata.js?v=32"></script>
-    <script src="mini.js?v=32"></script>
+    <script src="course.js?v=33"></script>
+    <script src="duel.js?v=33"></script>
+    <script src="notif.js?v=33"></script>
+    <script src="minidata.js?v=33"></script>
+    <script src="mini.js?v=33"></script>
 </body>
 </html>
